@@ -1,5 +1,14 @@
 ---
-title: Nodes, Topics, and Services
+sidebar_position: 1
+title: Nodes, Topics, Services
 ---
 
-Core communication concepts in ROS 2.
+# Nodes, Topics, and Services
+
+The fundamental building blocks of ROS 2.
+
+## Concepts
+
+- **Nodes**: Executable processes.
+- **Topics**: Publish/Subscribe communication.
+- **Services**: Request/Reply communication.

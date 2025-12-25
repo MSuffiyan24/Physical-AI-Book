@@ -1,5 +1,14 @@
 ---
-title: ROS 2 Overview
+sidebar_position: 2
+title: Overview
 ---
 
-This section introduces ROS 2 as the robotic nervous system.
+# ROS 2 Overview
+
+Introduction to the Robot Operating System 2.
+
+## Why ROS 2?
+
+- Real-time support
+- Security
+- Multi-robot systems
