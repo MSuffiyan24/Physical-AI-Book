@@ -5,19 +5,39 @@ title: Troubleshooting
 
 # Troubleshooting Simulation
 
-## Unity Bridge Connection Fails
+## Hardware Requirements
 
-- **IP Mismatch**: Verify the IP in Unity matches the WSL2/Linux IP (`hostname -I`).
-- **Firewall**: Ensure port `10000` is open on the Windows host.
-- **Node Not Running**: Ensure `ros_tcp_endpoint` is running in your ROS 2 terminal.
+Robotics simulation (especially high-fidelity Unity simulations) can be resource-intensive. Below are the recommended minimal and ideal hardware specifications.
 
-## Gazebo Crashes or Performance is Poor
+### Minimal Requirements
+- **CPU**: 4-core processor (Intel i5 or equivalent)
+- **RAM**: 8 GB
+- **GPU**: Integrated graphics with OpenGL 3.3 support (Limited to basic Gazebo worlds)
+- **Storage**: 10 GB available space
 
-- **GPU Drivers**: Ensure you have the latest NVIDIA/AMD drivers installed.
-- **WSL2 GUI**: If using WSL2, ensure you have **WSLg** enabled (standard in Windows 11).
-- **Headless Mode**: If you don't need visualization, run Gazebo with the `-s` (server-only) flag.
+### Recommended Requirements (Physical AI & Humanoids)
+- **CPU**: 8-core processor (Intel i7/i9 or AMD Ryzen 7/9)
+- **RAM**: 16 GB or 32 GB
+- **GPU**: Dedicated NVIDIA GPU (RTX 3060 or higher) with 6 GB+ VRAM. Required for hardware-accelerated rendering and deep learning workflows.
+- **OS**: Ubuntu 22.04/24.04 (Native or WSL2) or Windows 10/11.
 
-## URDF Import Errors in Unity
+## GPU Driver Issues
 
-- **Missing Meshes**: Ensure mesh paths in the URDF are relative or correctly mapped in the Unity URDF Importer.
-- **STL vs Collada**: Unity supports both, but `.dae` (Collada) is generally more stable for visual properties.
+### Linux / WSL2
+If you are using WSL2, ensure you have the latest NVIDIA drivers installed on your **Windows host**. WSL2 will automatically leverage the host GPU.
+
+Verify GPU access in WSL2:
+```bash
+nvidia-smi
+```
+
+## Bridge Troubleshooting
+
+### Unity Connection Indicator is Red
+- **IP Mismatch**: Ensure the IP in Unity's ROS Settings matches the result of `hostname -I` in WSL2.
+- **Firewall**: Windows Firewall might block incoming TCP connections on port 10000. Add an inbound rule to allow it.
+- **Endpoint Not Running**: Verify `ros_tcp_endpoint` is running and showing `Starting server on...`.
+
+### Message Lag or Desync
+- **Time Scaling**: If Unity is running at a different time scale than ROS 2, sensor data may lag. Ensure `use_sim_time` is handled correctly.
+- **Network Congestion**: High-bandwidth data like raw images can saturate the TCP link. Consider using compressed image formats.

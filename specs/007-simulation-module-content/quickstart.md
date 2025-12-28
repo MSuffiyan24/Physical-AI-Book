@@ -18,7 +18,7 @@
    ```bash
    ros2 launch ros_gz_sim gz_sim.launch.py gz_args:="empty.sdf"
    ```
-   *Success*: An empty 3D world window opens.
+   *Success*: A 3D world window opens.
 
 ## Verification: Unity Bridge
 
@@ -34,8 +34,7 @@
    *Success*: Output shows `Starting server on ...:10000`.
 
 3. **Unity Test**:
-   - Open Unity Project.
+   - Open your Unity Project.
    - Menu: `Robotics -> ROS Settings`.
    - Set IP to your WSL2/Linux IP.
-   - Click "Test Connection" (if available) or Play the scene.
-   - *Success*: Connection indicator in Unity turns blue/green.
+   - *Success*: Connection indicator in Unity (if present) turns blue/green.

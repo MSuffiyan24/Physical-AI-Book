@@ -1,7 +1,7 @@
 # Implementation Plan: Full Simulation (Gazebo & Unity) Module Content
 
 **Branch**: `007-simulation-module-content` | **Date**: 2025-12-28 | **Spec**: [spec.md](./spec.md)
-**Input**: Feature specification from `specs/007-simulation-module-content/spec.md`
+**Input**: Feature specification from `/specs/007-simulation-module-content/spec.md`
 
 ## Summary
 
@@ -9,25 +9,22 @@ This feature provides comprehensive documentation and setup guides for simulatin
 
 ## Technical Context
 
-**Language/Version**: Markdown (Docs), Python/C# (Scripts), XML/SDF (Config)
-**Primary Dependencies**: Gazebo Harmonic, Unity 2022.3 LTS, ROS-TCP-Endpoint, ROS-TCP-Connector
-**Storage**: N/A
-**Testing**: Manual verification steps (Quickstart), `ros2 launch` tests
-**Target Platform**: Linux/WSL2 (ROS 2), Windows/Linux (Unity)
+**Language/Version**: Python 3.10+, C#, Markdown  
+**Primary Dependencies**: Gazebo Harmonic, Unity 2022.3 LTS, ROS-TCP-Endpoint, ros_gz  
+**Storage**: N/A  
+**Testing**: Manual verification (Quickstart)  
+**Target Platform**: Linux (native), Windows + WSL2 (ROS 2 + Unity)
 **Project Type**: Documentation + Tutorial Assets
 **Performance Goals**: N/A
-**Constraints**: Must support WSL2 networking quirks for Unity Bridge
-**Scale/Scope**: ~6 documentation modules
+**Constraints**: WSL2 Networking
+**Scale/Scope**: 6 doc modules
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-- [x] **Library-First**: N/A (Content feature).
-- [x] **CLI Interface**: Gazebo interactions are CLI-driven (`ros2 launch`).
-- [x] **Test-First**: Verification steps defined for all install/setup guides.
-- [x] **Integration Testing**: Bridge connection test ensures ROS 2 and Unity talk.
-- [x] **Simplicity**: Focus on standard LTS versions to minimize friction.
+- [x] **Test-First**: Verification steps included in Quickstart.
+- [x] **Simplicity**: Targeted LTS versions for stability.
 
 ## Project Structure
 
@@ -39,7 +36,7 @@ specs/007-simulation-module-content/
 ├── research.md          # Phase 0 output
 ├── data-model.md        # Phase 1 output
 ├── quickstart.md        # Phase 1 output
-├── contracts/           # Phase 1 output (N/A)
+├── contracts/           # Phase 1 output
 └── tasks.md             # Phase 2 output
 ```
 
@@ -51,15 +48,8 @@ docs/simulation/
 ├── unity-setup.md       # Unity Install & Robotics Hub
 ├── unity-bridge.md      # ROS-TCP-Endpoint Config
 ├── sensors-sim.md       # Lidar/Camera Simulation
-└── troubleshooting.md   # Common issues (WSL2 IP, Firewall)
+├── troubleshooting.md   # Common issues (WSL2 IP, Firewall)
+└── sidebars.js          # Navigation update
 ```
 
 **Structure Decision**: Expanding the `docs/` folder with a dedicated `simulation/` section to keep simulation-specific guides organized.
-
-## Complexity Tracking
-
-> **Fill ONLY if Constitution Check has violations that must be justified**
-
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| N/A | | |

@@ -1,3 +1,1 @@
-# Contracts
-
-Formal API contracts (OpenAPI/GraphQL) are not applicable for this feature as it primarily consists of educational content and configuration for third-party tools (Gazebo/Unity). Interfaces are defined in `data-model.md` as ROS 2 topics and Launch configurations.
+# Simulation Contracts`n`nFormal API contracts (OpenAPI/GraphQL) are not applicable for this feature as it primarily consists of educational content and local ROS 2 configuration. The \"interfaces\" are defined in `data-model.md` as ROS 2 topics and launch parameters.

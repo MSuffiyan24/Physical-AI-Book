@@ -5,31 +5,37 @@ title: ROS-Unity Bridge
 
 # ROS-Unity Bridge
 
-To connect ROS 2 and Unity, we use the **ROS-TCP-Connector** architecture. This involves a `ros_tcp_endpoint` node in ROS 2 and a `ROSConnection` component in Unity.
+Connecting Unity to ROS 2 requires a TCP-based bridge. This involves two components: the **ROS-TCP-Endpoint** (ROS 2 side) and the **ROS-TCP-Connector** (Unity side).
 
-## ROS 2 Setup (TCP Endpoint)
+## ROS 2 Side (TCP Endpoint)
 
-Install the endpoint package:
+The endpoint acts as a server that listens for incoming TCP connections from Unity and converts them to standard ROS 2 messages.
+
+### Installation
 ```bash
+sudo apt-get update
 sudo apt-get install ros-${ROS_DISTRO}-ros-tcp-endpoint
 ```
 
-Start the endpoint node:
+### Starting the Endpoint
 ```bash
 ros2 run ros_tcp_endpoint default_server_endpoint --ros-args -p ROS_IP:=0.0.0.0
 ```
-Setting `ROS_IP` to `0.0.0.0` allows the node to listen on all network interfaces, which is critical for WSL2 users.
+**Important**: Setting `ROS_IP` to `0.0.0.0` tells the endpoint to listen on all available network interfaces.
 
-## Unity Setup (Connector Config)
+## Unity Side (TCP Connector)
 
-1.  In the Unity Editor, go to **Robotics > ROS Settings**.
-2.  Set the **ROS IP Address** to the IP of your ROS 2 machine (see Networking section below).
-3.  Ensure the **ROS Port** is set to `10000`.
+The connector allows your scripts to publish and subscribe to ROS 2 topics via the TCP link.
+
+1.  In your Unity Scene, create a new GameObject called `ROSConnection`.
+2.  Add the **ROS Connection** component.
+3.  In the inspector, set the **ROS IP Address** to the IP of your ROS 2 machine.
+4.  Ensure the **ROS Port** is set to `10000` (default).
 
 ## WSL2 Networking
 
-If you are running ROS 2 in WSL2 and Unity on Windows, you must use the WSL2 IP address.
+If you are running ROS 2 inside WSL2 and Unity on your Windows host, you must use the WSL2 instance's IP.
 
 1.  In WSL2, find your IP: `hostname -I`.
 2.  Use this IP in Unity's **ROS Settings**.
-3.  Ensure Windows Firewall allows inbound connections on port `10000`.
+3.  Note: Every time you restart WSL2, this IP may change.

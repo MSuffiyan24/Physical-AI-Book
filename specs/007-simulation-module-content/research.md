@@ -7,16 +7,16 @@
 
 ### Gazebo Version
 - **Decision**: Target **Gazebo Harmonic** (LTS) as the primary recommendation.
-- **Rationale**: ROS 2 Jazzy (released May 2024) defaults to Gazebo Harmonic ("ros_gz" package targets this). It offers the best long-term support alignment.
+- **Rationale**: ROS 2 Jazzy (the latest LTS) defaults to Gazebo Harmonic. It offers the best long-term support alignment for current students.
 - **Alternatives**: 
-    - *Gazebo Fortress*: Older LTS, widely used but support ends sooner. Compatible with Humble but requires extra configuration for Jazzy.
+    - *Gazebo Fortress*: Previous LTS, still widely used, but support ends sooner.
     - *Gazebo Classic (Citadel/Ignition)*: Deprecated.
 
 ### Unity Version
 - **Decision**: Recommend **Unity 2022.3 LTS**.
-- **Rationale**: The Unity Robotics Hub tools are most stable on the 2022 LTS. While 6000 (Unity 6) is out, 2022.3 is the industry standard for stable simulation pipelines currently.
+- **Rationale**: The Unity Robotics Hub tools (URDF Importer, ROS-TCP-Connector) are most stable on the 2022 LTS. While Unity 6 is out, 2022.3 is the industry standard for robotics research currently.
 - **Alternatives**:
-    - *Unity 6*: Too new, potentially breaking changes in Robotics Hub.
+    - *Unity 6*: Too new, potentially breaking changes in the Robotics Hub.
 
 ### ROS-Unity Bridge
 - **Decision**: Use **ROS-TCP-Endpoint** (ROS 2 side) and **ROS-TCP-Connector** (Unity side).
