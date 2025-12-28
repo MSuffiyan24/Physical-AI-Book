@@ -1,6 +1,6 @@
 ---
-sidebar_position: 3
-title: Nav2
+sidebar_position: 7
+title: Nav2 Lab
 ---
 
 # Nav2 (Navigation 2)
