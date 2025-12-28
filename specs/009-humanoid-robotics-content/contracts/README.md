@@ -1,0 +1,1 @@
+# Humanoid Contracts`n`nFormal API contracts (OpenAPI/GraphQL) are not applicable for this feature as it primarily consists of educational content and local control scripts. Mathematical interfaces are defined in `data-model.md`.
