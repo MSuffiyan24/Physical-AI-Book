@@ -10,10 +10,12 @@ The fundamental building blocks of ROS 2.
 ## Concepts
 
 - **Nodes**: Executable processes.
-- **Topics**: Publish/Subscribe communication.
-- **Services**: Request/Reply communication.
+- **Topics**: Publish/Subscribe communication (Asynchronous, Many-to-Many).
+- **Services**: Request/Reply communication (Synchronous/Asynchronous call, One-to-One).
 
-## Hands-on Examples
+## Topics (Publish/Subscribe)
+
+Topics are used for streaming data. Publishers send data without knowing who receives it, and Subscribers receive data without knowing who sent it.
 
 ### Minimal Publisher
 
@@ -78,3 +80,35 @@ def main(args=None):
     minimal_subscriber.destroy_node()
     rclpy.shutdown()
 ```
+
+## Services (Request/Reply)
+
+Services allow nodes to send a request and receive a response. Unlike topics, services are two-way synchronous or asynchronous calls.
+
+### Synchronous vs Asynchronous
+
+- **Synchronous**: The client blocks/waits until the server responds. This can freeze the node if the service takes too long.
+- **Asynchronous**: The client sends the request and continues processing (e.g., via a callback or future). This is the recommended approach in ROS 2 `rclpy` to prevent deadlocks.
+
+### Service Examples
+
+We have provided a simple Service Server and Client example in the `physical_ai_examples` package.
+
+#### Source Code
+
+- **Server**: `physical_ai_examples/simple_service_server.py`
+- **Client**: `physical_ai_examples/simple_service_client.py`
+
+#### Running the Example
+
+1.  Start the Service Server:
+    ```bash
+    ros2 run physical_ai_examples simple_service_server
+    ```
+
+2.  In a new terminal, call the service with two integers (e.g., 2 and 3):
+    ```bash
+    ros2 run physical_ai_examples simple_service_client 2 3
+    ```
+
+You should see the client log the result: `Result of add_two_ints: 2 + 3 = 5`.
