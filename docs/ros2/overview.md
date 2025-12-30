@@ -44,3 +44,25 @@ Once built, you can run the minimal publisher:
 ```bash
 ros2 run physical_ai_examples minimal_publisher
 ```
+
+## Configuring Nodes via YAML
+
+In complex robotic systems, hardcoding parameters is discouraged. We use YAML files to manage configuration.
+
+### Example `params.yaml`
+```yaml
+/minimal_publisher:
+  ros__parameters:
+    publish_frequency: 10.0
+    message_content: "Hello from Physical AI Book!"
+    use_simulation_time: true
+```
+
+### Loading Parameters
+To run a node with a parameter file:
+```bash
+ros2 run physical_ai_examples minimal_publisher --ros-args --params-file path/to/params.yaml
+```
+
+---
+**Next Step**: [Nodes, Topics, and Services](./nodes-topics-services.md)

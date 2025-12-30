@@ -1,0 +1,30 @@
+# Documentation Content Contract
+# Version: 1.0.0
+
+standards:
+  min_word_count: 300
+  min_examples: 1
+  min_cross_links: 2
+  required_sections:
+    - Overview
+    - Prerequisites (for advanced modules)
+    - Examples
+    - Next Steps
+
+forbidden_patterns:
+  - "TODO"
+  - "TBD"
+  - "PLACEHOLDER"
+  - "THIN SECTION"
+
+modules:
+  - name: ros2
+    priority: foundational
+  - name: simulation
+    priority: foundational
+  - name: isaac
+    priority: bridge
+  - name: vla
+    priority: advanced
+  - name: humanoids
+    priority: advanced

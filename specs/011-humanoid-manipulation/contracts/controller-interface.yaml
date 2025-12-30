@@ -1,0 +1,31 @@
+# Humanoid Manipulation Controller Interface
+# ROS 2 Service/Topic definitions for manipulation actions
+
+interfaces:
+  arm_control:
+    type: topic
+    name: /arm/target_pose
+    msg: geometry_msgs/PoseStamped
+    description: "Cartesian target for the end-effector."
+
+  hand_control:
+    type: topic
+    name: /hand/grasp_command
+    msg: std_msgs/Int8
+    description: "0=Open, 1=Close, 2=Pinch."
+
+  compliance_settings:
+    type: parameters
+    params:
+      - name: stiffness
+        type: double
+        default: 500.0
+      - name: damping
+        type: double
+        default: 20.0
+
+  force_feedback:
+    type: topic
+    name: /arm/force_feedback
+    msg: geometry_msgs/WrenchStamped
+    description: "Wrench feedback from the robot wrist/end-effector."

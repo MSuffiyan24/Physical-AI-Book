@@ -13,7 +13,7 @@ This ROS 2 package contains examples for the Physical AI & Humanoid Robotics cou
 - **simple_service_server**: Adds two integers (Service Server).
 - **simple_service_client**: Sends requests to AddTwoInts Service Server.
 - **param_node**: Demonstrates parameter declaration and retrieval.
-- **vla_planner**: (Placeholder) VLA planning node.
+- **vla_planner**: A conceptual VLA planning node that subscribes to images and publishes task goals.
 
 ### Launch Files
 

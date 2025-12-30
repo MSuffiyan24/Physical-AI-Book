@@ -25,10 +25,13 @@ While CoM is sufficient for static balance, dynamic balance requires the **Zero 
 A humanoid is dynamically stable if the **ZMP remains strictly inside the Support Polygon**. If the ZMP reaches the edge, the robot is on the verge of tipping over.
 
 ## Mathematical Formulation
+### Mathematical Model
 
-The ZMP coordinates $(x_{zmp}, y_{zmp})$ can be approximated using the Linear Inverted Pendulum Model (LIPM) equations:
+```math
+Δq = J_pinv(q) * error
+```
 
-$$x_{zmp} = x_{com} - \frac{z_{com}}{g} \ddot{x}_{com}$$
-$$y_{zmp} = y_{com} - \frac{z_{com}}{g} \ddot{y}_{com}$$
-
-where $z_{com}$ is the height of the CoM and $g$ is gravity.
+Where:
+- Δq : joint update vector
+- J_pinv : pseudo-inverse Jacobian
+- error : task-space error

@@ -19,12 +19,41 @@ WBC typically uses a hierarchy of tasks. Higher-priority tasks are solved first,
 ## Quadratic Programming (QP) Solvers
 
 Most modern WBC systems formulate the control problem as a **Quadratic Program (QP)**:
+The whole-body control torque is computed as:
 
-$$\min_{u} \| Ax - b \|^2$$
-$$\text{subject to } Cx \leq d$$
+### Mathematical Model
+
+```math
+Δq = J_pinv(q) * error
+```
+
+Where:
+- Δq : joint update vector
+- J_pinv : pseudo-inverse Jacobian
+- error : task-space error
+
+where the null-space term enforces secondary objectives.
+
 
 where $u$ is the control input (torques or accelerations). This allows the robot to find the "best" joint movements that satisfy all safety constraints and prioritize balance.
 
 ## Null-Space Projection
 
-If we have a primary task $J_1 \dot{q} = v_1$, the solution is $\dot{q} = J_1^{\dagger} v_1 + (I - J_1^{\dagger} J_1) \dot{q}_0$. The term $(I - J_1^{\dagger} J_1)$ is the **Null-Space Projector**, ensuring that any secondary motion $\dot{q}_0$ does not change the result of the first task.
+In whole-body control, tasks are often prioritized.
+
+```text
+Primary task:
+J1 * q_dot = v1
+
+Solution:
+q_dot = J1_pinv * v1 + (I - J1_pinv * J1) * q_dot_secondary
+```
+
+Where:
+- `J1` is the primary task Jacobian  
+- `J1_pinv` is the pseudoinverse of the Jacobian  
+- `I` is the identity matrix  
+- `q_dot_secondary` is motion in the null space  
+
+The null-space projector `(I - J1_pinv * J1)` guarantees that secondary motions do not interfere with the primary task.
+

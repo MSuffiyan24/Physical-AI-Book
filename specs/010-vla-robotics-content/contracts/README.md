@@ -1,0 +1,1 @@
+# VLA Contracts`n`nFormal API contracts (OpenAPI/GraphQL) are not applicable for this feature as it primarily consists of educational content and local ROS 2 control nodes. The mathematical interfaces and topic structures are defined in `data-model.md`.

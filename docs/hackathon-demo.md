@@ -33,9 +33,9 @@ We have implemented a scalable, folder-driven documentation architecture. Using 
 - **[Introduction](/docs/intro)**: Course goals and orientation.
 - **[Hardware Requirements](/docs/hardware)**: Compute and sensor specifications.
 - **[Humanoid Robotics](/docs/humanoids/hri)**: HRI, Locomotion, and Manipulation.
-- **[Isaac Sim Ecosystem](/docs/isaac/isaac-ros)**: ROS integration and simulation.
+<!-- - **[Isaac Sim Ecosystem](/docs/isaac/isaac-ros)**: ROS integration and simulation. -->
 - **[ROS 2 Fundamentals](/docs/ros2/overview)**: Nodes, topics, and services.
-- **[Simulation Sensors](/docs/simulation/sensors)**: Virtual sensor implementation.
+<!-- - **[Simulation Sensors](/docs/simulation/sensors)**: Virtual sensor implementation. -->
 - **[Vision-Language-Action (VLA)](/docs/vla/overview)**: Advanced AI planning and voice control.
 - **[Capstone Project](/docs/capstone)**: Final integration challenge.
 

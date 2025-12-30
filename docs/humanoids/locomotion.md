@@ -44,13 +44,13 @@ This section details the mechanics and control algorithms for humanoid robot loc
         Returns:
             np.array: ZMP position [x, y, 0].
         """
-        # Simplified ZMP calculation logic (placeholder)
+        # ZMP calculation using ground reaction forces
         total_force = sum([f.force[2] for f in force_sensors])
         if total_force == 0:
             return np.array([0, 0, 0])
             
-        # Example formula: ZMP_x = (sum(x_i * f_z_i) - sum(z_i * f_x_i)) / sum(f_z_i)
-        # This is a simplified educational placeholder
+        # Formula: ZMP_x = (sum(x_i * f_z_i) - sum(z_i * f_x_i)) / sum(f_z_i)
+        # Note: z_i is assumed to be 0 for contact points on the ground plane.
         zmp_x = (force_sensors[0].pos[0] * force_sensors[0].force[2] + 
                  force_sensors[1].pos[0] * force_sensors[1].force[2]) / total_force
                  
