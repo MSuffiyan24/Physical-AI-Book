@@ -1,26 +1,15 @@
 // @ts-check
 
-// This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
-
-/**
- * Creating a sidebar enables you to:
- - create an ordered group of docs
- - render a sidebar for each doc of that group
- - provide next/previous navigation
-
- The sidebars can be generated from the filesystem, or explicitly defined here.
-
- Create as many sidebars as you want.
-
- @type {import('@docusaurus/plugin-content-docs').SidebarsConfig}
- */
+/** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 const sidebars = {
   tutorialSidebar: [
     'intro',
     'hardware',
+
     {
       type: 'category',
       label: 'ROS 2 Fundamentals',
+      link: { type: 'generated-index' },
       items: [
         'ros2/overview',
         'ros2/nodes-topics-services',
@@ -33,9 +22,11 @@ const sidebars = {
         'ros2/nav2-overview',
       ],
     },
+
     {
       type: 'category',
       label: 'Simulation',
+      link: { type: 'generated-index' },
       items: [
         'simulation/overview',
         'simulation/gazebo',
@@ -45,9 +36,11 @@ const sidebars = {
         'simulation/troubleshooting',
       ],
     },
+
     {
       type: 'category',
       label: 'NVIDIA Isaac',
+      link: { type: 'generated-index' },
       items: [
         'isaac/isaac-sim-setup',
         'isaac/isaac-ros-docker',
@@ -58,24 +51,25 @@ const sidebars = {
         'isaac/synthetic-data',
       ],
     },
+
     {
       type: 'category',
       label: 'Vision-Language-Action (VLA)',
+      link: { type: 'generated-index' },
       items: [
-        'vla/overview',
         'vla/vla-overview',
         'vla/openvla-setup',
         'vla/inference-node',
         'vla/sim-manipulation',
         'vla/prompt-engineering',
-        'vla/llm-planning',
-        'vla/voice-to-action',
         'vla/fine-tuning',
       ],
     },
+
     {
       type: 'category',
       label: 'Humanoid Robotics',
+      link: { type: 'generated-index' },
       items: [
         'humanoids/manipulation-overview',
         'humanoids/humanoid-kinematics',
@@ -84,17 +78,16 @@ const sidebars = {
         'humanoids/locomotion',
         'humanoids/torque-control',
         'humanoids/wbc-control',
-        'humanoids/manipulation',
         'humanoids/ik-arm-control',
         'humanoids/grasping-hand-control',
         'humanoids/force-impedance-control',
         'humanoids/simulation-integration',
-        'humanoids/hri',
       ],
     },
+
     'hackathon-demo',
     'capstone',
   ],
 };
 
-export default sidebars;
+module.exports = sidebars;
